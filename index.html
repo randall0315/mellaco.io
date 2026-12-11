@@ -3,12 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lexicon — Every word has a story</title>
-  <meta name="description" content="Lexicon is a premium iOS dictionary and etymology app. Discover the story behind every word." />
+  <title>Murray — Every word has a story</title>
+  <meta name="description" content="Murray is a distraction-free dictionary and etymology app for people who love words. No AI, no games, no clutter." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mellaco" />
+  <meta property="og:title" content="Murray — Every word has a story" />
+  <meta property="og:description" content="Murray is a distraction-free dictionary and etymology app for people who love words. No AI, no games, no clutter." />
+  <meta property="og:url" content="https://mellaco.io/" />
+  <meta property="og:image" content="https://mellaco.io/murray-icon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Murray — Every word has a story" />
+  <meta name="twitter:description" content="Murray is a distraction-free dictionary and etymology app for people who love words. No AI, no games, no clutter." />
+  <meta name="twitter:image" content="https://mellaco.io/murray-icon.png" />
+
+  <!-- Icons (murray-icon.png lives in the repo root) -->
+  <link rel="icon" type="image/png" href="murray-icon.png" />
+  <link rel="apple-touch-icon" href="murray-icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -57,46 +73,6 @@
       color: var(--text);
       letter-spacing: 0.04em;
       text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .nav-logo-mark {
-      width: 30px;
-      height: 30px;
-      background: #FFFFFF;
-      border: 1px solid #E0D8CC;
-      border-radius: 7px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: flex-start;
-      position: relative;
-      flex-shrink: 0;
-      overflow: hidden;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    }
-
-    .nav-logo-mark span {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 21px;
-      font-weight: 400;
-      color: #1C1812;
-      line-height: 1;
-      position: absolute;
-      left: 4px;
-      top: 2px;
-    }
-
-    .nav-logo-mark::after {
-      content: '';
-      position: absolute;
-      bottom: 7px;
-      left: 4px;
-      width: 11px;
-      height: 2px;
-      background: var(--gold);
-      border-radius: 1px;
     }
 
     .nav-links {
@@ -150,33 +126,22 @@
       animation: fadeUp 0.8s ease 0.1s forwards;
     }
 
-    .hero-word {
-      display: inline-block;
-      position: relative;
-      margin-bottom: 10px;
+    /* Murray. wordmark: Fraunces SemiBold, dark brown letters, gold period */
+    .wordmark {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      color: var(--text);
     }
+
+    .wordmark .dot { color: var(--gold); }
 
     .hero-title {
-      font-family: 'Playfair Display', Georgia, serif;
       font-size: clamp(64px, 12vw, 120px);
-      font-weight: 700;
       line-height: 1;
-      color: var(--text);
       letter-spacing: -0.02em;
+      margin-bottom: 10px;
       opacity: 0;
       animation: fadeUp 0.9s ease 0.25s forwards;
-    }
-
-    .hero-underline {
-      position: absolute;
-      bottom: -6px;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transform-origin: left;
-      animation: drawLine 0.7s ease 1.1s forwards;
     }
 
     .hero-tagline {
@@ -233,10 +198,12 @@
       box-shadow: 0 8px 32px rgba(44,36,22,0.22);
     }
 
-    .btn-appstore svg {
-      width: 20px;
-      height: 20px;
+    .btn-appstore img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
       flex-shrink: 0;
+      display: block;
     }
 
     .btn-appstore-sub {
@@ -252,6 +219,7 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      text-align: left;
     }
 
     .btn-appstore-main {
@@ -294,6 +262,15 @@
       font-weight: 500;
       color: var(--text);
       line-height: 1.2;
+    }
+
+    .section-lede {
+      max-width: 560px;
+      margin: 24px auto 0;
+      font-size: 16px;
+      color: var(--accent);
+      font-weight: 300;
+      line-height: 1.75;
     }
 
     .features-grid {
@@ -532,14 +509,6 @@
       font-weight: 400;
     }
 
-    /* ─── DIVIDER ─── */
-    .section-rule {
-      width: 60px;
-      height: 1px;
-      background: var(--gold);
-      margin: 0 auto;
-    }
-
     /* ─── PRIVACY ─── */
     #privacy {
       padding: 96px 48px;
@@ -661,10 +630,7 @@
       overflow: hidden;
     }
 
-    .faq-item {
-      border-bottom: 1px solid var(--rule);
-    }
-
+    .faq-item { border-bottom: 1px solid var(--rule); }
     .faq-item:last-child { border-bottom: none; }
 
     .faq-q {
@@ -706,9 +672,11 @@
     }
 
     .faq-item.open .faq-a {
-      max-height: 200px;
+      max-height: 240px;
       padding: 0 28px 24px;
     }
+
+    .faq-a a { color: var(--accent); }
 
     /* ─── FOOTER ─── */
     footer {
@@ -751,12 +719,11 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes drawLine {
-      to { transform: scaleX(1); }
-    }
-
-    .reveal {
-      opacity: 1;
+    @media (prefers-reduced-motion: reduce) {
+      .hero-eyebrow, .hero-title, .hero-tagline, .hero-description, .hero-cta-group {
+        animation: none;
+        opacity: 1;
+      }
     }
 
     /* ─── RESPONSIVE ─── */
@@ -788,9 +755,7 @@
 
 <!-- ─── NAVIGATION ─── -->
 <nav>
-  <a href="#home" class="nav-logo">
-    Mellaco
-  </a>
+  <a href="#home" class="nav-logo">Mellaco</a>
   <ul class="nav-links">
     <li><a href="#home">App</a></li>
     <li><a href="#privacy">Privacy</a></li>
@@ -804,32 +769,19 @@
 
   <p class="hero-eyebrow">Mellaco &nbsp;·&nbsp; iOS Reference</p>
 
-  <div class="hero-word">
-    <h1 class="hero-title">Lexicon</h1>
-    <div class="hero-underline"></div>
-  </div>
+  <h1 class="hero-title wordmark">Murray<span class="dot">.</span></h1>
 
   <p class="hero-tagline">Every word has a story.</p>
 
   <p class="hero-description">
-    A premium dictionary and etymology app for iOS. Beautiful, ad-free,
-    and built around genuine curiosity about language.
+    A distraction-free dictionary and etymology app.
+    No AI. No subscription. Just words.
   </p>
 
   <div class="hero-cta-group">
+    <!-- Replace # with the real App Store link once the app is live -->
     <a href="#" class="btn-appstore">
-      <svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="iconBg1" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#FAF6F0"/>
-            <stop offset="100%" stop-color="#F2E9DC"/>
-          </linearGradient>
-        </defs>
-        <rect width="44" height="44" rx="10" fill="url(#iconBg1)"/>
-        <rect width="44" height="44" rx="10" fill="none" stroke="#D6C9B0" stroke-width="1"/>
-        <text x="7" y="35" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="400" fill="#2C2416">L</text>
-        <rect x="7" y="38" width="12" height="2" rx="1" fill="#C4A962"/>
-      </svg>
+      <img src="murray-icon.png" width="44" height="44" alt="" />
       <div class="btn-appstore-label">
         <span class="btn-appstore-sub">Download on the</span>
         <span class="btn-appstore-main">App Store</span>
@@ -844,38 +796,39 @@
   <div class="section-header">
     <p class="section-kicker">What's inside</p>
     <h2 class="section-title">Everything a word deserves.</h2>
+    <p class="section-lede">Murray is a distraction-free dictionary and etymology tool for people who love words. No AI, no games, no clutter. Just clear definitions, word histories, and a clean interface.</p>
   </div>
 
   <div class="features-grid">
     <div class="feature-card">
-      <div class="feature-icon">📖</div>
-      <p class="feature-name">Full Definitions</p>
-      <p class="feature-desc">Every sense, every part of speech. Offline access to 67,000+ words — no internet required.</p>
+      <div class="feature-icon">👆</div>
+      <p class="feature-name">Tap any word, follow it anywhere</p>
+      <p class="feature-desc">Every word in every definition is tappable, so one lookup leads to the next. Tap a word, then another, and keep going.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon">🏛</div>
-      <p class="feature-name">Etymology Timeline</p>
-      <p class="feature-desc">Trace any word's journey from Proto-Indo-European roots to Modern English on an interactive timeline.</p>
+      <p class="feature-name">Etymology timelines</p>
+      <p class="feature-desc">Trace a word from its earliest roots through Old French and Middle English to the word you use today.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon">🔊</div>
-      <p class="feature-name">Voice Pronunciation</p>
-      <p class="feature-desc">IPA transcription and audio pronunciation with your choice of Siri voice.</p>
+      <div class="feature-icon">📖</div>
+      <p class="feature-name">Works offline</p>
+      <p class="feature-desc">67,000+ words live on your iPhone, so lookups are instant with or without an internet connection.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon">🔀</div>
-      <p class="feature-name">Thesaurus</p>
-      <p class="feature-desc">Synonyms and antonyms from WordNet, surfaced inline within every definition.</p>
+      <p class="feature-name">Synonyms and antonyms</p>
+      <p class="feature-desc">A full thesaurus is built into every definition, with tappable synonyms and antonyms.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon">🔖</div>
-      <p class="feature-name">Favorites</p>
-      <p class="feature-desc">Save words and revisit your personal library anytime — sorted alphabetically or by date saved.</p>
+      <div class="feature-icon">✏️</div>
+      <p class="feature-name">Misspelling suggestions</p>
+      <p class="feature-desc">Spell a word wrong and Murray suggests the word you meant.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon">🎙</div>
-      <p class="feature-name">Voice Search</p>
-      <p class="feature-desc">Speak any word and Lexicon looks it up instantly. No typing required.</p>
+      <div class="feature-icon">🔊</div>
+      <p class="feature-name">Hear every word</p>
+      <p class="feature-desc">Tap the speaker to hear any word pronounced, in the voice you choose in Settings.</p>
     </div>
   </div>
 </section>
@@ -883,7 +836,7 @@
 <!-- ─── TIMELINE PREVIEW ─── -->
 <section class="timeline-preview">
   <div class="section-header">
-    <p class="section-kicker">The signature feature</p>
+    <p class="section-kicker">The etymology timeline</p>
     <h2 class="section-title">Words are older than you think.</h2>
   </div>
 
@@ -940,30 +893,19 @@
   </div>
 
   <div class="pricing-card">
-    <div class="pricing-badge">One-Time Purchase</div>
+    <div class="pricing-badge">Free to try for 7 days</div>
     <div class="pricing-price"><sup>$</sup>9.99</div>
-    <div class="pricing-model">Buy once. Own it forever. No subscription.</div>
+    <div class="pricing-model">Then a one-time purchase. No subscription, ever.</div>
     <div class="pricing-rule"></div>
     <ul class="pricing-features">
-      <li>7-day free trial — full access, no commitment</li>
-      <li>Offline dictionary with 67,000+ entries</li>
+      <li>7-day free trial with full access, no commitment</li>
+      <li>67,000+ words that work offline</li>
       <li>Complete etymology timelines</li>
-      <li>Thesaurus, IPA, voice pronunciation</li>
+      <li>Synonyms, antonyms, and pronunciation</li>
       <li>No ads. Ever.</li>
     </ul>
     <a href="#" class="btn-appstore" style="display:inline-flex; margin: 0 auto;">
-      <svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="iconBg2" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#FAF6F0"/>
-            <stop offset="100%" stop-color="#F2E9DC"/>
-          </linearGradient>
-        </defs>
-        <rect width="44" height="44" rx="10" fill="url(#iconBg2)"/>
-        <rect width="44" height="44" rx="10" fill="none" stroke="#D6C9B0" stroke-width="1"/>
-        <text x="7" y="35" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="400" fill="#2C2416">L</text>
-        <rect x="7" y="38" width="12" height="2" rx="1" fill="#C4A962"/>
-      </svg>
+      <img src="murray-icon.png" width="44" height="44" alt="" />
       <div class="btn-appstore-label">
         <span class="btn-appstore-sub">Download on the</span>
         <span class="btn-appstore-main">App Store</span>
@@ -976,13 +918,13 @@
 <section id="privacy">
   <div class="prose-container">
     <h2>Privacy Policy</h2>
-    <p class="meta">Mellaco, LLC &nbsp;·&nbsp; Effective date: January 1, 2026 &nbsp;·&nbsp; App: Lexicon</p>
+    <p class="meta">Mellaco, LLC &nbsp;·&nbsp; Effective date: January 1, 2026 &nbsp;·&nbsp; App: Murray</p>
 
     <h3>Overview</h3>
-    <p>Lexicon is designed to respect your privacy. We collect no personal information and the app functions entirely on your device. This policy explains what data Lexicon accesses and how it is used.</p>
+    <p>Murray is designed to respect your privacy. We collect no personal information and the app keeps everything on your device. This policy explains what data Murray accesses and how it is used.</p>
 
     <h3>Data We Do Not Collect</h3>
-    <p>Lexicon does not collect, store, transmit, or share any of the following:</p>
+    <p>Murray does not collect, store, transmit, or share any of the following:</p>
     <ul>
       <li>Personal information (name, email address, phone number)</li>
       <li>Location data</li>
@@ -992,25 +934,22 @@
     </ul>
 
     <h3>On-Device Processing</h3>
-    <p>All dictionary lookups, search history, favorites, and settings are stored locally on your device using standard iOS data storage. This data never leaves your device and is not accessible to Mellaco.</p>
-
-    <h3>Voice Search</h3>
-    <p>When you use voice search, Lexicon uses Apple's Speech Recognition framework. Audio is processed by Apple's servers in accordance with Apple's own privacy policy. Lexicon does not record, store, or transmit your voice data.</p>
+    <p>All dictionary lookups, search history, favorites, and settings are stored locally on your device using standard iOS data storage. This data never leaves your device and is not accessible to Mellaco, LLC.</p>
 
     <h3>Purchases</h3>
-    <p>In-app purchases are processed entirely by Apple through StoreKit. Mellaco does not receive or store any payment information.</p>
+    <p>In-app purchases are processed entirely by Apple through StoreKit. Mellaco, LLC does not receive or store any payment information.</p>
 
     <h3>Third-Party Services</h3>
-    <p>Lexicon does not integrate any third-party analytics, advertising, or tracking services. There are no ads of any kind in the app.</p>
+    <p>Murray does not integrate any third-party analytics, advertising, or tracking services. There are no ads of any kind in the app.</p>
 
     <h3>Children's Privacy</h3>
-    <p>Lexicon does not knowingly collect any data from users of any age. The app contains no data collection mechanisms.</p>
+    <p>Murray does not knowingly collect any data from users of any age. The app contains no data collection mechanisms.</p>
 
     <h3>Changes to This Policy</h3>
     <p>If this privacy policy changes in a material way, the updated policy will be posted here with a revised effective date. We do not anticipate changes, as our data practice is simply: collect nothing.</p>
 
     <h3>Contact</h3>
-    <p>Questions about privacy can be directed to <a href="mailto:hello@mellaco.io">hello&#64;mellaco.io</a>.</p>
+    <p>Questions about privacy can be directed to <a href="mailto:hello@mellaco.io">hello@mellaco.io</a>.</p>
   </div>
 </section>
 
@@ -1021,8 +960,8 @@
     <p class="meta">We're a small team. We read every message.</p>
 
     <div class="support-contact">
-      <p>For questions, feedback, or issues with Lexicon, email us at:</p>
-      <a href="mailto:hello@mellaco.io" class="support-email">hello&#64;mellaco.io</a>
+      <p>For questions, feedback, or issues with Murray, email us at:</p>
+      <a href="mailto:hello@mellaco.io" class="support-email">hello@mellaco.io</a>
     </div>
 
     <div class="faq-list">
@@ -1033,17 +972,17 @@
             <path d="M6 9l6 6 6-6"/>
           </svg>
         </div>
-        <div class="faq-a">Open Lexicon and navigate to the paywall screen. Tap "Restore Purchase" at the bottom. Your one-time purchase is tied to your Apple ID and will be restored automatically at no charge.</div>
+        <div class="faq-a">Open Murray and navigate to the paywall screen. Tap "Restore Purchase" at the bottom. Your one-time purchase is tied to your Apple ID and will be restored automatically at no charge.</div>
       </div>
 
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFAQ(this)">
-          Does Lexicon work offline?
+          Does Murray work offline?
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M6 9l6 6 6-6"/>
           </svg>
         </div>
-        <div class="faq-a">Yes. The core dictionary database is bundled with the app and works completely offline. Voice search requires an internet connection for Apple's speech recognition, but all other features are fully offline.</div>
+        <div class="faq-a">Yes. The dictionary of 67,000+ words is stored on your iPhone, so every feature works without an internet connection.</div>
       </div>
 
       <div class="faq-item">
@@ -1053,17 +992,17 @@
             <path d="M6 9l6 6 6-6"/>
           </svg>
         </div>
-        <div class="faq-a">Lexicon's trial is not a subscription — there's nothing to cancel. After 7 days, you'll be prompted to purchase Lexicon for $9.99 once. If you choose not to, no charge occurs.</div>
+        <div class="faq-a">Murray's trial is not a subscription, so there is nothing to cancel. After 7 days, you'll be prompted to purchase Murray for $9.99 once. If you choose not to, no charge occurs.</div>
       </div>
 
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFAQ(this)">
-          What data does Lexicon collect?
+          What data does Murray collect?
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M6 9l6 6 6-6"/>
           </svg>
         </div>
-        <div class="faq-a">None. Lexicon collects no personal data whatsoever. Your search history and favorites are stored only on your device. There are no analytics, no tracking, and no ads.</div>
+        <div class="faq-a">None. Murray collects no personal data whatsoever. Your search history and favorites are stored only on your device. There are no analytics, no tracking, and no ads.</div>
       </div>
 
       <div class="faq-item">
@@ -1073,7 +1012,7 @@
             <path d="M6 9l6 6 6-6"/>
           </svg>
         </div>
-        <div class="faq-a">Refunds are handled by Apple. Visit reportaproblem.apple.com and sign in with your Apple ID to request a refund. You can also email us at <a href="mailto:hello@mellaco.io">hello&#64;mellaco.io</a> and we'll do what we can to help.</div>
+        <div class="faq-a">Refunds are handled by Apple. Visit reportaproblem.apple.com and sign in with your Apple ID to request a refund. You can also email us at <a href="mailto:hello@mellaco.io">hello@mellaco.io</a> and we'll do what we can to help.</div>
       </div>
     </div>
   </div>
@@ -1092,10 +1031,9 @@
 
 <script>
   function toggleFAQ(el) {
-    const item = el.parentElement;
-    item.classList.toggle('open');
+    el.parentElement.classList.toggle('open');
   }
 </script>
 
 </body>
-</html></
+</html>
